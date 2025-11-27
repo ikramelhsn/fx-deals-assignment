@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:16
+    container_name: fx_deals-db
+    environment:
+      POSTGRES_DB: app_db
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: user123
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: fx_deals-app
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: app_db
+      DB_USER: user
+      DB_PASSWORD: user123
+    ports:
+      - "8080:8080"
+
+volumes:
+  db-data:

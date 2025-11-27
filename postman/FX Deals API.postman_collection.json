@@ -1,0 +1,40 @@
+{
+	"info": {
+		"_postman_id": "2768cf91-ea66-4ee3-bbf8-d652fe9ea190",
+		"name": "FX Deals API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "32903301"
+	},
+	"item": [
+		{
+			"name": "New Request",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\r\n  {\r\n    \"dealUniqueId\": \"FX-POSTMAN-0\",\r\n    \"fromCurrencyIsoCode\": \"USD\",\r\n    \"toCurrencyIsoCode\": \"EUR\",\r\n    \"dealTimestamp\": \"2024-01-01T12:00:00\",\r\n    \"dealAmount\": 1000\r\n  }\r\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/deals/import",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"deals",
+						"import"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
